@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Parametric Beyond-Isotropy Phase-Polynomial T-Count Lower Bounds for Tripartite Division Algebras
+    and GF(2^k) Multipliers
+  description: 'Formally proves seven symmetric 3-tensor Waring rank (phase-polynomial T-count under HasSameSignature)
+    lower bounds over F_2: (1) for every k >= 1, every tripartite pure-cubic division-algebra tensor on 3k
+    variables (including every GF(2^k) finite-field multiplier) requires at least 7k parity columns, strictly
+    beating the 6k + 1 isotropy floor by k - 1 for all k >= 2; (2) for every k >= 16, every such tensor requires
+    at least 7k + 1 parity columns; and (3) concrete beyond-isotropy lower bounds on pinned GF(2^k) multiplier
+    signature tensors for k = 2..6 (gf2^2 >= 16, gf2^3 >= 21, gf2^4 >= 30, gf2^5 >= 36, gf2^6 >= 44). All
+    bounds apply strictly to signature-equivalent phase polynomials (zero-ancilla CNOT+T circuits / F_2 symmetric
+    3-tensor Waring rank) and do not restrict measurement-assisted or arbitrary internal-Hadamard Clifford+T
+    circuits.'
+  authors:
+  - Jeffrey Quesnelle
+  responsible_maintainers:
+  - Jeffrey Quesnelle
+  license: MIT
+classification:
+  arxiv:
+  - quant-ph
+  - math.CO
+  - cs.DS
+  msc2020:
+  - 81P68
+  - 15A69
+  - 94B05
+  - 68Q12
+sources:
+- title: Certified Primal-Dual Bounds for Clifford+T Phase-Polynomial Synthesis
+  authors:
+  - Jeffrey Quesnelle
+  type: original-proof
+  id: https://github.com/NousResearch/math-and-science/tree/37014c85289b06c448eabad5d7d0b00dadfdbc60/primal_dual_clifford_t
+  relationship: other
+  note: Original proof discovered and formalized autonomously by Hermes Agent (Nous Research) and verified
+    in Lean 4; the companion paper, primal certificates, and OpenQASM circuits are published in NousResearch/math-and-science.
+- title: T-count optimization and Reed-Muller codes
+  authors:
+  - Matthew Amy
+  - Michele Mosca
+  type: paper
+  relationship: background
+  note: Establishes the equivalence between phase-polynomial T-count minimization and symmetric 3-tensor Waring
+    rank / Reed-Muller coset decoding over F_2.
+status:
+  scope: 'Formally proves all seven declarations in PdcParametricGF: universal lower bounds 7k (for every
+    k >= 1) and 7k + 1 (for every k >= 16) on cols.length over all lists of parity bitmasks satisfying HasSameSignature
+    (3*k) target cols for any tripartite pure-cubic division-algebra tensor target, plus concrete lower bounds
+    for pinned GF(2^k) multiplier tensors k = 2..6 (16, 21, 30, 36, 44). Companion primal upper bounds, OpenQASM
+    2.0 circuits, Delsarte LP comparisons, and the arXiv:2603.29894 input audit live outside this Lean workspace
+    in the companion paper and sibling workspaces.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: PdcParametricGF.gf2k_universal_seven_k_lower_bound
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PdcParametricGF.gf2k_universal_seven_k_plus_one_ge16
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PdcParametricGF.gf2p2_beyond_iso
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PdcParametricGF.gf2p3_beyond_iso
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PdcParametricGF.gf2p4_beyond_iso
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PdcParametricGF.gf2p5_beyond_iso
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PdcParametricGF.gf2p6_beyond_iso
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: autonomous
+    models:
+    - frontier reasoning models via Hermes Agent
+    framework: Hermes Agent (hermes-proof-finder)
+    tool_setup: 'Autonomous proof discovery and Lean 4 formalization with warm Lean LSP, lake build, #print
+      axioms, and six-kernel lake comparator --paranoid.'
+    cost:
+      hardware: API-only + local workstation for Lean 4 elaboration
+  notes: Discovered and formalized autonomously using Hermes Agent and the open-source hermes-proof-finder
+    plugin (https://github.com/NousResearch/proof-finder). Maintained and verified by Jeffrey Quesnelle (Nous
+    Research).
+fidelity:
+  divergences: Every bound applies strictly to phase-polynomial / symmetric 3-tensor Waring rank (HasSameSignature),
+    matching zero-ancilla CNOT+T circuits modulo diagonal Cliffords; measurement-assisted or arbitrary internal-Hadamard
+    Clifford+T models are outside the scope of these theorems.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Hermes Agent (automated cross-model referee)
+  notes: 'Statement-fidelity comparison of Challenge.lean against Companion paper Theorem 1.2 and Table 1
+    was performed by Hermes Agent''s automated referee, separately from mechanical Lean 4 verification (lake
+    build, #print axioms, and six-kernel lake comparator --paranoid). No human mathematician has independently
+    audited Challenge.lean line by line; Jeffrey Quesnelle oversaw pipeline execution and repository maintenance.'
+alignment:
+  namespace: PdcParametricGF
+  statements:
+  - source: Companion paper Theorem 1.2 (universal 7k and 7k+1 lower bounds) and Table 1 (concrete k=2..6
+      ladder)
+    lean: PdcParametricGF.gf2k_universal_seven_k_lower_bound
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorem 1.2 (universal 7k and 7k+1 lower bounds) and Table 1 (concrete k=2..6
+      ladder)
+    lean: PdcParametricGF.gf2k_universal_seven_k_plus_one_ge16
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorem 1.2 (universal 7k and 7k+1 lower bounds) and Table 1 (concrete k=2..6
+      ladder)
+    lean: PdcParametricGF.gf2p2_beyond_iso
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorem 1.2 (universal 7k and 7k+1 lower bounds) and Table 1 (concrete k=2..6
+      ladder)
+    lean: PdcParametricGF.gf2p3_beyond_iso
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorem 1.2 (universal 7k and 7k+1 lower bounds) and Table 1 (concrete k=2..6
+      ladder)
+    lean: PdcParametricGF.gf2p4_beyond_iso
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorem 1.2 (universal 7k and 7k+1 lower bounds) and Table 1 (concrete k=2..6
+      ladder)
+    lean: PdcParametricGF.gf2p5_beyond_iso
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorem 1.2 (universal 7k and 7k+1 lower bounds) and Table 1 (concrete k=2..6
+      ladder)
+    lean: PdcParametricGF.gf2p6_beyond_iso
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+acknowledgements: Built on Lean 4 and Mathlib4. Produced with Hermes Agent and hermes-proof-finder (Nous Research).
